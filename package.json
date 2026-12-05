@@ -1,0 +1,16 @@
+
+{
+  "name": "franky-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "Franky WhatsApp AI Bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
