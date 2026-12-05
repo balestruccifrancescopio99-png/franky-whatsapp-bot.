@@ -53,7 +53,7 @@ app.post("/webhook", async (req, res) => {
     const aiData = await aiResponse.json();
     if (!aiResponse.ok) throw new Error(JSON.stringify(aiData));
 
-    const reply = aiData.output_text || "Scusa, non sono riuscito a formulare una risposta.";
+    const reply = aiData.output?.flatMap(item => item.content || []).find(item => item.type === "output_text")?.text || "Scusa, non sono riuscito a formulare una risposta.";
 
     await fetch(
       `https://graph.facebook.com/${process.env.GRAPH_API_VERSION}/` +
